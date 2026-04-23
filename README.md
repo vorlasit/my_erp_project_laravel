@@ -94,7 +94,11 @@ The Laravel framework is open-sourced software licensed under the [MIT license](
 #ตั้งค่าฐานข้อมูลใน .env แล้ว Run Migration
     
     php artisan migrate
-    npm install && npm run dev
+    sudo apt install npm
+
+    npm install
+    npm run build
+    npm run dev
 
 # ติดตั้ง Module Package
 
@@ -148,6 +152,7 @@ Modules/Inventory/Database/Migrations/xxxx_create_products_table.php:
             $table->boolean('active')->default(true);
             $table->timestamps(); // เก็บ create_date, write_date อัตโนมัติ
         });
+    }
 # ตัวอย่าง Model (Entity)
 ไปที่ Modules/Inventory/App/Model/Product.php เราจะทำให้มันทำงานคล้าย Odoo โดยการเพิ่ม Scopes หรือ Accessors ครับ:
 
@@ -163,7 +168,7 @@ Modules/Inventory/Database/Migrations/xxxx_create_products_table.php:
           use HasFactory;
       
           // กำหนดชื่อ Table (เหมือน _name ใน Odoo)
-          protected $table = 'inventory_products';
+          protected $table = 'products';
       
           // กำหนด fields ที่อนุญาตให้เขียนข้อมูลลงไปได้ (เหมือนการกำหนด fields ใน create/write)
           protected $fillable = [
